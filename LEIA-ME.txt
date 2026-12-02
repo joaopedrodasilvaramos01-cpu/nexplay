@@ -1,28 +1,27 @@
-NEXPLAY 0.2 — versão mobile-first
+NEXPLAY 0.3 — BETA
 
-O que há:
-- Site responsivo para Android e computador.
-- Estrutura PWA: manifest, ícone e service worker para cache offline.
-- Busca e filtros de plataformas.
-- Seleção de arquivos locais; nesta versão guardamos somente os nomes no navegador.
-- Catálogo com exemplos demonstrativos.
+O QUE ESTA VERSAO FAZ
+- Interface responsiva para celular e computador.
+- Lista local de nomes de arquivos de jogos (.gb, .gbc, .gba, .nds e .zip).
+- Acesso ao SkyEmu em uma nova aba para carregar e executar jogos compatíveis.
+- PWA e cache básico para a estrutura do site.
 
-O que NÃO há:
-- Emulador ou execução de ROMs.
-- Jogos incluídos.
-- Login, sincronização, pagamentos ou armazenamento em nuvem.
-- APK nativo.
+O QUE AINDA NAO FAZ
+- Não executa ROMs dentro da própria página NEXPLAY.
+- Não transfere automaticamente os arquivos escolhidos para o SkyEmu.
+- Não inclui jogos comerciais, ROMs ou BIOS.
+- Não possui login, sincronização em nuvem ou APK próprio.
 
-Como testar no Android:
-1. Publique os arquivos em hospedagem HTTPS (por exemplo, GitHub Pages).
-2. Abra o endereço no Chrome Android.
-3. Menu ⋮ > "Instalar app" ou "Adicionar à tela inicial".
-4. Para atualizações, publique os arquivos atualizados e reabra o app.
+COMO ATUALIZAR O GITHUB
+1. Extraia o ZIP.
+2. Abra o repositório NEXPLAY no GitHub.
+3. Use Add file > Upload files.
+4. Envie os arquivos da pasta extraída para a raiz do repositório, substituindo os arquivos com o mesmo nome.
+5. Faça commit direto na branch principal.
+6. Aguarde o GitHub Pages atualizar e recarregue o site. Se o celular mostrar a versão antiga, feche a PWA e limpe o cache do site no Chrome.
 
-Editar pelo celular:
-- Instale um editor de código Android, como Acode, pela loja oficial.
-- Extraia o ZIP e abra a pasta no editor.
-- Não compartilhe ROMs comerciais ou arquivos protegidos.
+EMULADOR EXTERNO
+https://web.skyemu.app/
+Projeto e licença: https://github.com/skylersaleh/SkyEmu
 
-Próxima etapa técnica:
-Criar repositório Git, hospedar em HTTPS, testar instalação PWA; depois autenticação e integração de emuladores com auditoria de licença.
+Os arquivos de jogos devem ser obtidos e utilizados de forma legal. O NEXPLAY não distribui jogos comerciais.
