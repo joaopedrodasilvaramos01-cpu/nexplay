@@ -1,0 +1,28 @@
+NEXPLAY 0.2 — versão mobile-first
+
+O que há:
+- Site responsivo para Android e computador.
+- Estrutura PWA: manifest, ícone e service worker para cache offline.
+- Busca e filtros de plataformas.
+- Seleção de arquivos locais; nesta versão guardamos somente os nomes no navegador.
+- Catálogo com exemplos demonstrativos.
+
+O que NÃO há:
+- Emulador ou execução de ROMs.
+- Jogos incluídos.
+- Login, sincronização, pagamentos ou armazenamento em nuvem.
+- APK nativo.
+
+Como testar no Android:
+1. Publique os arquivos em hospedagem HTTPS (por exemplo, GitHub Pages).
+2. Abra o endereço no Chrome Android.
+3. Menu ⋮ > "Instalar app" ou "Adicionar à tela inicial".
+4. Para atualizações, publique os arquivos atualizados e reabra o app.
+
+Editar pelo celular:
+- Instale um editor de código Android, como Acode, pela loja oficial.
+- Extraia o ZIP e abra a pasta no editor.
+- Não compartilhe ROMs comerciais ou arquivos protegidos.
+
+Próxima etapa técnica:
+Criar repositório Git, hospedar em HTTPS, testar instalação PWA; depois autenticação e integração de emuladores com auditoria de licença.

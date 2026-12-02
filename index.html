@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="NEXPLAY: organize sua coleção de jogos retrô.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>NEXPLAY</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111d30;--line:#263b59;--text:#edf5ff;--muted:#9aacc6;--blue:#48b5ff;--cyan:#62e0e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -5%,#18375a,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif}
+header{height:64px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #20304a;background:#080d18ed;position:sticky;top:0;z-index:3}
+.logo{font-weight:950;letter-spacing:2px;font-size:22px}.logo span{color:var(--blue)}.pill{font-size:11px;color:#a8eaff;border:1px solid #2a5678;padding:6px 9px;border-radius:30px}
+main{max-width:850px;margin:auto;padding:18px 14px 55px}.hero{border:1px solid #294768;border-radius:20px;padding:24px 20px;background:linear-gradient(130deg,#153354,#101a2d 65%,#29204b);position:relative;overflow:hidden}
+.kicker{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:850}.hero h1{font-size:34px;line-height:1.06;margin:10px 0}.hero p{font-size:14px;line-height:1.55;color:#c0d0e6;max-width:540px}.btn{border:0;border-radius:12px;background:linear-gradient(100deg,#168fe0,#56d0df);color:#061321;font-weight:850;padding:12px 16px;font-size:13px;cursor:pointer}.btn.alt{background:#172944;color:var(--text);border:1px solid #365273}.btn:disabled{opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0 25px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px}.stat b{font-size:19px}.stat small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+h2{font-size:20px;margin:27px 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.console{background:linear-gradient(145deg,#182c48,#101a2b);border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;color:var(--text);cursor:pointer}.console:active{transform:scale(.98)}.emoji{font-size:25px}.console b{display:block;font-size:13px;margin:8px 0 3px}.console small{color:var(--muted);font-size:10px}
+.controls{display:flex;gap:8px;margin:13px 0}.search{min-width:0;flex:1;background:#0e1929;border:1px solid var(--line);border-radius:11px;color:white;padding:12px;font-size:13px}.select{max-width:47%;background:#14243b;color:white;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:12px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px}.cover{height:78px;border-radius:10px;background:linear-gradient(135deg,#1e4771,#332b65);display:grid;place-items:center;font-size:32px}.game b{display:block;font-size:12px;margin:9px 0 3px}.game small{color:var(--muted);font-size:10px}.tag{display:inline-block;margin-top:8px;color:#9de6ff;border:1px solid #28577b;border-radius:20px;padding:3px 7px;font-size:9px}
+.panel{background:#101b2c;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:20px}.panel p{font-size:12px;color:var(--muted);line-height:1.55}.fileinput{width:100%;font-size:12px;color:var(--muted);margin:8px 0}.warning{font-size:11px;color:#f0d49a;background:#302719;border:1px solid #70542b;padding:10px;border-radius:10px;line-height:1.5}.mylist{padding-left:18px;color:#c8d7eb;font-size:12px;line-height:1.8}.empty{color:var(--muted);font-size:12px}footer{border-top:1px solid #20304a;padding:20px 16px;color:var(--muted);font-size:10px;line-height:1.6;text-align:center}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.games{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:46px}}
+</style>
+</head>
+<body>
+<header><div class="logo">NEX<span>PLAY</span></div><div class="pill" id="status">BIBLIOTECA RETRÔ</div></header>
+<main>
+<section class="hero"><div class="kicker">SUA COLEÇÃO, DO SEU JEITO</div><h1>Uma biblioteca.<br>Várias gerações.</h1><p>Organize seus jogos clássicos e descubra projetos independentes em uma experiência feita para quem ama videogames.</p><button class="btn" onclick="document.querySelector('#catalogo').scrollIntoView({behavior:'smooth'})">Explorar biblioteca ↓</button> <button class="btn alt" id="install" hidden>Instalar app</button></section>
+<div class="stats"><div class="stat"><b id="count">0</b><small>Arquivos adicionados</small></div><div class="stat"><b>08</b><small>Plataformas no catálogo</small></div><div class="stat"><b>01</b><small>Biblioteca pessoal</small></div></div>
+<h2>Explore por console</h2><p class="sub">Toque em uma plataforma para filtrar.</p>
+<div class="grid" id="platforms"></div>
+<section id="catalogo"><h2>Catálogo demonstrativo</h2><p class="sub">Exemplos de projetos independentes; não são jogos comerciais incluídos.</p>
+<div class="controls"><input id="q" class="search" placeholder="Buscar..." aria-label="Buscar jogos"><select id="filter" class="select" aria-label="Filtrar plataforma"><option value="">Todos</option></select></div><div class="games" id="games"></div></section>
+<section class="panel"><h2 style="margin:0">＋ Minha coleção</h2><p>Adicione arquivos de jogos que você tenha direito de utilizar. Nesta versão, os arquivos ficam no seu dispositivo durante a sessão; salvamos apenas os nomes na lista local. Ainda não há execução de jogos.</p><input class="fileinput" id="files" type="file" multiple accept=".gb,.gbc,.gba,.nds,.3ds,.n64,.z64,.sfc,.smc,.md,.gen"><button class="btn alt" id="clear">Limpar lista</button><ul class="mylist" id="mylist"><li class="empty">Nenhum arquivo adicionado.</li></ul><div class="warning">O NEXPLAY não fornece ROMs comerciais, BIOS ou jogos protegidos. Use somente arquivos que você esteja legalmente autorizado a utilizar. Não envie arquivos para terceiros.</div></section>
+<section class="panel"><h2 style="margin:0">Próximas entregas</h2><p>Login e sincronização • catálogo autorizado • integração de emuladores auditados • execução local • versão desktop.</p></section>
+</main>
+<footer>NEXPLAY — protótipo 0.2 · Aplicativo web instalável em desenvolvimento.<br>Não inclui jogos, ROMs, BIOS ou emuladores. Nome provisório sujeito a pesquisa de marca.</footer>
+<script>
+const platforms=[['Game Boy','🕹️'],['Game Boy Color','🎨'],['Game Boy Advance','🎮'],['Nintendo 64','👾'],['Nintendo DS','📟'],['Nintendo 3DS','🔷'],['SNES','✨'],['Mega Drive','⚡']];
+const demos=[['Homebrew Adventure','Game Boy','🧩'],['Color Garden Demo','Game Boy Color','🌈'],['Open Pixel Quest','Game Boy Advance','🚀'],['Open Quest 64','Nintendo 64','🗺️'],['Dual Screen Demo','Nintendo DS','📘'],['Open 3D Demo','Nintendo 3DS','🔷'],['Pixel Quest','SNES','🌟'],['Retro Racer','Mega Drive','🏁']];
+const $=s=>document.querySelector(s);
+function render(){let q=$('#q').value.toLowerCase(),f=$('#filter').value;let a=demos.filter(x=>(!f||x[1]===f)&&(x[0]+' '+x[1]).toLowerCase().includes(q));$('#games').innerHTML=a.map(x=>`<article class="game"><div class="cover">${x[2]}</div><b>${x[0]}</b><small>${x[1]}</small><br><span class="tag">DEMO / EXEMPLO</span></article>`).join('')||'<p class="empty">Nenhum resultado.</p>'}
+function choose(f){$('#filter').value=f;render();$('#catalogo').scrollIntoView({behavior:'smooth'})}
+$('#platforms').innerHTML=platforms.map(x=>`<button class="console" data-platform="${x[0]}"><span class="emoji">${x[1]}</span><b>${x[0]}</b><small>Catálogo planejado</small></button>`).join('');
+platforms.forEach(x=>{let o=document.createElement('option');o.value=x[0];o.textContent=x[0];$('#filter').append(o)});
+$('#platforms').addEventListener('click',e=>{let b=e.target.closest('[data-platform]');if(b)choose(b.dataset.platform)});
+$('#q').addEventListener('input',render);$('#filter').addEventListener('change',render);render();
+let saved=JSON.parse(localStorage.getItem('nexplay-files')||'[]');
+function draw(){ $('#count').textContent=saved.length;$('#mylist').innerHTML=saved.length?saved.map((n,i)=>`<li>${escapeHtml(n)}</li>`).join(''):'<li class="empty">Nenhum arquivo adicionado.</li>'; }
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#files').addEventListener('change',e=>{for(const f of e.target.files){if(!saved.includes(f.name))saved.push(f.name)}localStorage.setItem('nexplay-files',JSON.stringify(saved));draw();e.target.value=''});
+$('#clear').addEventListener('click',()=>{saved=[];localStorage.removeItem('nexplay-files');draw()});draw();
+let deferred;const install=$('#install');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.hidden=false});install.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;install.hidden=true});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').then(()=>$('#status').textContent='PRONTO PARA INSTALAR').catch(()=>$('#status').textContent='BIBLIOTECA RETRÔ');
+</script>
+</body></html>
