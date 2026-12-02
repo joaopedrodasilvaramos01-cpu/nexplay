@@ -1,27 +1,26 @@
-NEXPLAY 0.3 — BETA
+NEXPLAY 0.4 — BETA
 
-O QUE ESTA VERSAO FAZ
-- Interface responsiva para celular e computador.
-- Lista local de nomes de arquivos de jogos (.gb, .gbc, .gba, .nds e .zip).
-- Acesso ao SkyEmu em uma nova aba para carregar e executar jogos compatíveis.
-- PWA e cache básico para a estrutura do site.
+NOVIDADES
+- Player web integrado com EmulatorJS via CDN oficial.
+- Seleção local de arquivo .gb, .gbc, .gba ou .nds.
+- Detecção automática de core para Game Boy/Color, GBA e DS.
+- Biblioteca local simples para guardar nomes de arquivos.
+- Cache atualizado para v0.4.
 
-O QUE AINDA NAO FAZ
-- Não executa ROMs dentro da própria página NEXPLAY.
-- Não transfere automaticamente os arquivos escolhidos para o SkyEmu.
-- Não inclui jogos comerciais, ROMs ou BIOS.
-- Não possui login, sincronização em nuvem ou APK próprio.
+LIMITAÇÕES E AVISOS
+- Requer internet para carregar os componentes do EmulatorJS na primeira execução.
+- O desempenho depende do celular e do jogo; Nintendo DS pode exigir mais memória.
+- Arquivos ZIP não são aceitos pelo player nesta versão.
+- A coleção guarda apenas nomes; não faz backup nem sincronização dos jogos.
+- Não inclui ROMs nem BIOS. Use somente arquivos que você tenha direito de utilizar.
+- O player foi implementado com base na documentação pública do EmulatorJS. Teste no navegador após publicar.
 
-COMO ATUALIZAR O GITHUB
-1. Extraia o ZIP.
-2. Abra o repositório NEXPLAY no GitHub.
-3. Use Add file > Upload files.
-4. Envie os arquivos da pasta extraída para a raiz do repositório, substituindo os arquivos com o mesmo nome.
-5. Faça commit direto na branch principal.
-6. Aguarde o GitHub Pages atualizar e recarregue o site. Se o celular mostrar a versão antiga, feche a PWA e limpe o cache do site no Chrome.
+ATUALIZAR NO GITHUB
+1. Extraia este ZIP.
+2. No repositório, abra Add file > Upload files.
+3. Envie os cinco arquivos para a raiz do repositório, substituindo os antigos.
+4. Faça commit na branch principal.
+5. Aguarde o GitHub Pages publicar e abra o site em aba anônima para testar.
 
-EMULADOR EXTERNO
-https://web.skyemu.app/
-Projeto e licença: https://github.com/skylersaleh/SkyEmu
-
-Os arquivos de jogos devem ser obtidos e utilizados de forma legal. O NEXPLAY não distribui jogos comerciais.
+Documentação: https://emulatorjs.org/docs/getting-started/
+Código: https://github.com/EmulatorJS/EmulatorJS
