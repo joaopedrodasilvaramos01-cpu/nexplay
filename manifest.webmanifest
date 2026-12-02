@@ -1,7 +1,7 @@
 {
-  "name": "NEXPLAY - Biblioteca Retro",
+  "name": "NEXPLAY - Biblioteca Online e Pessoal",
   "short_name": "NEXPLAY",
-  "description": "Sua biblioteca retro em um só lugar.",
+  "description": "Descubra jogos independentes e organize sua coleção retro.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

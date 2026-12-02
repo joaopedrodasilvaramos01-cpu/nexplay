@@ -1,30 +1,28 @@
-NEXPLAY 0.4 — BETA
+NEXPLAY 0.6 — BIBLIOTECA ONLINE + PESSOAL
 
-NOVIDADES
-- Player web integrado com EmulatorJS via CDN oficial.
-- Seleção local de arquivo .gb, .gbc, .gba ou .nds.
-- Detecção automática de core para Game Boy/Color, GBA e DS.
-- Biblioteca local simples para guardar nomes de arquivos.
-- Cache atualizado para v0.4.
+O QUE MUDOU
+- Catálogo online inicial com links para páginas de criadores independentes.
+- Busca e filtro do catálogo.
+- Importação de arquivos .gb, .gbc, .gba e .nds.
+- Biblioteca pessoal persistente no navegador via IndexedDB.
+- Favoritos, histórico básico (jogos iniciados), jogar novamente e excluir da coleção.
+- Player EmulatorJS mantido e atualizado.
+- Cache/service worker atualizado para a versão 0.6.
 
-LIMITAÇÕES E AVISOS
-- Requer internet para carregar os componentes do EmulatorJS na primeira execução.
-- O desempenho depende do celular e do jogo; Nintendo DS pode exigir mais memória.
-- Arquivos ZIP não são aceitos pelo player nesta versão.
-- A coleção guarda apenas nomes; não faz backup nem sincronização dos jogos.
-- Não inclui ROMs nem BIOS. Use somente arquivos que você tenha direito de utilizar.
-- O player foi implementado com base na documentação pública do EmulatorJS. Teste no navegador após publicar.
-
-ATUALIZAR NO GITHUB
+INSTALAÇÃO NO GITHUB (PELO CELULAR)
 1. Extraia este ZIP.
-2. No repositório, abra Add file > Upload files.
-3. Envie os cinco arquivos para a raiz do repositório, substituindo os antigos.
-4. Faça commit na branch principal.
-5. Aguarde o GitHub Pages publicar e abra o site em aba anônima para testar.
+2. Abra seu repositório NEXPLAY no GitHub.
+3. Envie os arquivos desta pasta para a RAIZ do repositório.
+4. Quando solicitado, substitua index.html, sw.js e manifest.webmanifest.
+5. Mantenha também os ícones já existentes (pode enviar todos para garantir).
+6. Confirme em Commit changes.
+7. Aguarde o GitHub Pages concluir a implantação.
+8. Abra o site no Chrome, atualize. Se a versão antiga continuar, teste em guia anônima.
 
-Documentação: https://emulatorjs.org/docs/getting-started/
-Código: https://github.com/EmulatorJS/EmulatorJS
-
-
-ATUALIZAÇÃO 0.5 — ÍCONES
-Foram adicionados favicon-32.png, apple-touch-icon.png, icon-192.png e icon-512.png. O manifesto agora informa ícones PNG próprios para instalação Android e o HTML informa o favicon da aba do navegador. O cache do service worker foi atualizado para v05.
+IMPORTANTE
+- O catálogo online abre as páginas dos próprios criadores; não hospeda ROMs no NEXPLAY.
+- Os arquivos pessoais são guardados no armazenamento deste navegador/dispositivo. Não são enviados ao servidor.
+- Não use modo anônimo para sua coleção pessoal e não limpe os dados do site se quiser preservar os arquivos.
+- Use somente jogos/arquivos e BIOS que você tenha direito de utilizar.
+- O player carrega EmulatorJS de uma CDN e precisa de internet na primeira execução.
+- Os títulos do catálogo são projetos independentes listados em páginas públicas de seus criadores. Verifique as condições de cada página.
