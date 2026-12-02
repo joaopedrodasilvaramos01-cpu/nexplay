@@ -24,3 +24,7 @@ ATUALIZAR NO GITHUB
 
 Documentação: https://emulatorjs.org/docs/getting-started/
 Código: https://github.com/EmulatorJS/EmulatorJS
+
+
+ATUALIZAÇÃO 0.5 — ÍCONES
+Foram adicionados favicon-32.png, apple-touch-icon.png, icon-192.png e icon-512.png. O manifesto agora informa ícones PNG próprios para instalação Android e o HTML informa o favicon da aba do navegador. O cache do service worker foi atualizado para v05.
